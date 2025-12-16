@@ -1,0 +1,49 @@
+2025-12-16 09:50:30,980 - src.data_processor - INFO - 成功加载 6 条数据从 data\train.json
+2025-12-16 09:50:30,980 - src.data_processor - INFO - 格式化了 6 条对话数据
+2025-12-16 09:50:31,184 - src.data_processor - INFO - 创建数据集完成 - 训练集: 5, 测试集: 1
+2025-12-16 09:53:26,920 - src.data_processor - INFO - 成功加载 6 条数据从 data\train.json
+2025-12-16 09:53:26,921 - src.data_processor - INFO - 格式化了 6 条对话数据
+2025-12-16 09:53:27,112 - src.data_processor - INFO - 创建数据集完成 - 训练集: 5, 测试集: 1
+2025-12-16 09:53:28,990 - src.trainer - INFO - 正在设置模型...
+2025-12-16 09:53:28,993 - src.model_loader - INFO - 正在加载本地模型: models\QwenQwen3-0.6B
+2025-12-16 09:53:29,364 - src.model_loader - INFO - 使用量化配置加载模型
+2025-12-16 09:53:51,364 - src.model_loader - INFO - 模型加载成功，参数量: 596,049,920
+2025-12-16 09:53:51,365 - src.model_loader - INFO - 正在应用LoRA配置...
+2025-12-16 09:53:51,368 - src.model_loader - ERROR - 应用LoRA失败: Target modules {'value', 'c_fc', 'query', 'key', 'c_proj', 'dense', 'c_attn'} not found in the base model. Please check the target modules and try again.
+2025-12-16 09:57:47,385 - src.data_processor - INFO - 成功加载 6 条数据从 data\train.json
+2025-12-16 09:57:47,385 - src.data_processor - INFO - 格式化了 6 条对话数据
+2025-12-16 09:57:47,580 - src.data_processor - INFO - 创建数据集完成 - 训练集: 5, 测试集: 1
+2025-12-16 09:57:49,224 - src.trainer - INFO - 正在设置模型...
+2025-12-16 09:57:49,227 - src.model_loader - INFO - 正在加载本地模型: models\QwenQwen3-0.6B
+2025-12-16 09:57:49,576 - src.model_loader - INFO - 使用量化配置加载模型
+2025-12-16 09:58:06,603 - src.model_loader - INFO - 模型加载成功，参数量: 596,049,920
+2025-12-16 09:58:06,604 - src.model_loader - INFO - 正在应用LoRA配置...
+2025-12-16 09:58:06,949 - src.trainer - INFO - 模型设置完成
+2025-12-16 09:58:06,968 - src.trainer - INFO - 模型信息: {'model_type': 'PeftModelForCausalLM', 'num_parameters': 616235008, 'num_trainable_parameters': 20185088, 'is_quantized': True, 'device': device(type='cpu'), 'quantization_type': '4bit', 'trainable_percentage': 5.096806222075128}
+2025-12-16 09:58:07,026 - src.trainer - INFO - 开始训练...
+2025-12-16 12:16:39,539 - src.data_processor - INFO - 成功加载 6 条数据从 data\train.json
+2025-12-16 12:16:39,540 - src.data_processor - INFO - 格式化了 6 条对话数据
+2025-12-16 12:16:39,719 - src.data_processor - INFO - 创建数据集完成 - 训练集: 5, 测试集: 1
+2025-12-16 12:16:44,441 - src.trainer - INFO - 正在设置模型...
+2025-12-16 12:16:44,444 - src.model_loader - INFO - 正在加载本地模型: models\QwenQwen3-0.6B
+2025-12-16 12:16:44,789 - src.model_loader - INFO - 使用量化配置加载模型
+2025-12-16 12:16:47,634 - accelerate.utils.modeling - INFO - We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2025-12-16 12:16:49,069 - src.model_loader - INFO - 模型加载成功，参数量: 596,049,920
+2025-12-16 12:16:49,069 - src.model_loader - INFO - 正在应用LoRA配置...
+2025-12-16 12:16:49,386 - src.trainer - INFO - 模型设置完成
+2025-12-16 12:16:49,400 - src.trainer - INFO - 模型信息: {'model_type': 'PeftModelForCausalLM', 'num_parameters': 606142464, 'num_trainable_parameters': 10092544, 'is_quantized': True, 'device': device(type='cuda', index=0), 'quantization_type': '4bit', 'trainable_percentage': 2.6150449991509594}
+2025-12-16 12:16:49,428 - src.trainer - INFO - 开始训练...
+2025-12-16 12:19:43,396 - src.trainer - INFO - 训练完成! 最终损失: 2.4091
+2025-12-16 12:24:42,496 - src.data_processor - INFO - 成功加载 6 条数据从 data\train.json
+2025-12-16 12:24:42,496 - src.data_processor - INFO - 格式化了 6 条对话数据
+2025-12-16 12:24:42,711 - src.data_processor - INFO - 创建数据集完成 - 训练集: 5, 测试集: 1
+2025-12-16 12:24:45,444 - src.trainer - INFO - 正在设置模型...
+2025-12-16 12:24:45,448 - src.model_loader - INFO - 正在加载本地模型: models\QwenQwen3-0.6B
+2025-12-16 12:24:45,903 - src.model_loader - INFO - 使用量化配置加载模型
+2025-12-16 12:24:47,716 - accelerate.utils.modeling - INFO - We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2025-12-16 12:24:49,416 - src.model_loader - INFO - 模型加载成功，参数量: 596,049,920
+2025-12-16 12:24:49,416 - src.model_loader - INFO - 正在应用LoRA配置...
+2025-12-16 12:24:49,743 - src.trainer - INFO - 模型设置完成
+2025-12-16 12:24:49,758 - src.trainer - INFO - 模型信息: {'model_type': 'PeftModelForCausalLM', 'num_parameters': 606142464, 'num_trainable_parameters': 10092544, 'is_quantized': True, 'device': device(type='cuda', index=0), 'quantization_type': '4bit', 'trainable_percentage': 2.6150449991509594}
+2025-12-16 12:24:49,790 - src.trainer - INFO - 开始训练...
+2025-12-16 12:27:12,607 - src.trainer - INFO - 训练完成! 最终损失: 2.4068

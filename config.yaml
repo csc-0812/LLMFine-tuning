@@ -1,0 +1,96 @@
+data:
+  # 数据格式: conversation(对话) 或 instruction(指令)
+  data_format: conversation  # 可选: conversation, instruction
+  # 输入文本字段名 - 在JSON数据中对应的键名
+  input_field: input  # JSON中的输入字段名
+  # 输出文本字段名 - 在JSON数据中对应的键名  
+  output_field: output  # JSON中的输出字段名
+  # 测试数据文件路径
+  test_file: data/test.json  # 测试数据文件路径
+  # 验证集比例 - 从训练数据中分出的验证集比例
+  test_size: 0.1  # 0.0-1.0, 建议0.1-0.2
+  # 训练数据文件路径
+  train_file: data/train.json  # 训练数据文件路径
+# ==================== 生成参数配置 ====================
+generation:
+  # 是否使用采样生成 - false时使用贪婪解码
+  do_sample: true  # true: 采样生成, false: 贪婪解码
+  # 最大生成token数 - 控制生成长度
+  max_new_tokens: 512  # 建议128-1024
+  # 重复惩罚因子 - 防止重复内容
+  repetition_penalty: 1.1  # 1.0-2.0, 1.0无惩罚
+  # 温度参数 - 控制生成随机性
+  temperature: 0.7  # 0.1-2.0, 越低越确定性
+  # Top-K采样 - 保留概率最高的K个token
+  top_k: 50  # 1-100, 1时等同于贪婪解码
+  # Top-P采样 - 核采样，保留累积概率<=P的token
+  top_p: 0.9  # 0.1-1.0, 1.0时等同于常规采样
+# ==================== 模型配置 ====================
+model:
+  # 是否启用4bit量化 - 减少内存占用
+  load_in_4bit: true  # true: 4bit量化, false: 不量化
+  # 是否启用8bit量化 - 与4bit互斥
+  load_in_8bit: false  # true: 8bit量化, false: 不量化
+  # LoRA alpha参数 - 缩放因子
+  lora_alpha: 32  # 通常设置为r的2倍
+  # LoRA dropout率 - 防止过拟合
+  lora_dropout: 0.1  # 0.0-0.5, 建议0.05-0.1
+  # LoRA rank - 低秩矩阵的维度
+  lora_r: 16  # 8-64, 越小参数越少
+  # DeepSeek模型建议: 32-64 (模型较大，需要更高rank)
+  # 最大序列长度 - 输入+生成的总长度
+  max_length: 512  # 根据模型和显存调整
+  # 预训练模型名称 - HuggingFace模型库路径或本地路径
+  model_name: ./models/QwenQwen3-0.6B # 可替换为其他模型，如:
+  # 在线模型示例:
+  # - deepseek-ai/deepseek-coder-6.7b-base (DeepSeek代码模型)
+  # - deepseek-ai/deepseek-llm-7b-chat (DeepSeek对话模型)
+  # 
+  # 本地模型示例:
+  # - ./models/deepseek-7b (本地下载的DeepSeek模型)
+  # - ./models/llama-7b (本地下载的LLaMA模型)
+  # 
+  # 提示: 使用本地模型可避免重复下载，提高加载速度
+  # 是否启用LoRA微调 - 参数高效微调
+  use_lora: true  # true: LoRA微调, false: 全参数微调
+  # 是否启用量化 - 减少显存使用
+  use_quantization: true  # true: 启用量化, false: 不量化
+# ==================== 输出配置 ====================
+output:
+  # 日志保存目录 - 训练日志和TensorBoard文件
+  logging_dir: ./logs  # 日志文件保存路径
+  # 模型保存目录 - 训练后的模型和检查点
+  output_dir: ./outputs  # 输出模型保存路径
+# ==================== 训练配置 ====================
+training:
+  # 设备映射 - 指定GPU设备
+  device_map: auto # 可选: auto, 0 cpu, 1 gpu
+  # GPU数量 - 训练时使用的GPU数量
+  n_gpu: 1
+  # 数据加载器是否使用pin内存 - 提高数据传输效率
+  dataloader_pin_memory: true
+  # 数据加载器工作进程数 - 并行加载数据
+  dataloader_num_workers: 4  # 0-8, 根据CPU核心数调整
+  # 评估步数 - 每隔多少步进行一次验证
+  eval_steps: 250  # 建议100-1000
+  # 是否使用混合精度训练 - FP16加速训练
+  fp16: true  # true: FP16加速, false: FP32
+  bf16: false # true: BF16加速, false: FP32
+  # 梯度累积步数 - 模拟更大的批次大小
+  gradient_accumulation_steps: 4  # 实际批次 = per_device_batch * accumulation
+  # 学习率 - 优化器的学习率
+  learning_rate: 0.0002  # 1e-5 to 1e-3, LoRA建议1e-4 to 2e-4
+  # 日志记录步数 - 每隔多少步记录一次训练日志
+  logging_steps: 10  # 建议10-100
+  # 训练轮数 - 完整遍历数据集的次数
+  num_train_epochs: 3  # 1-10, 根据数据量调整
+  # 每设备评估批次大小 - 验证时的批次大小
+  per_device_eval_batch_size: 4  # 根据显存调整
+  # 每设备训练批次大小 - 训练时的批次大小
+  per_device_train_batch_size: 8  # 根据显存调整
+  # 保存步数 - 每隔多少步保存一次检查点
+  save_steps: 500  # 建议500-2000
+  # 预热比例 - 学习率线性增长的步数比例
+  warmup_ratio: 0.03  # 0.01-0.1, 建议3%-10%
+  # 权重衰减 - L2正则化系数
+  weight_decay: 0.01  # 0.0-0.1, 防止过拟合
